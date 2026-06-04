@@ -60,8 +60,34 @@ public/uploads/           # imagens enviadas pelo painel
 
 ## ⚠️ Nota de deploy
 A persistência usa **arquivo JSON + filesystem**, ideal para hospedagem
-**Node persistente** (VPS, Docker, Railway, Render).
-Em **Vercel/serverless** o disco é efêmero: as edições do painel não persistem
-entre deploys/instâncias. Para esse caso, trocar `src/lib/content.ts` e a rota
-de upload por um banco + storage (ex.: Supabase) — a interface das funções
-`getContent` / `saveContent` já isola essa troca.
+**Node persistente** (Docker/Swarm, VPS, Railway, Render).
+Em **Vercel/serverless** o disco é efêmero: o build funciona, mas o painel
+**não consegue salvar** edições/imagens (erro `EROFS`). Use Vercel só como
+demonstração. Para produção, use o Docker abaixo.
+
+## Deploy com Docker Swarm + Traefik
+
+Arquivos: `Dockerfile`, `.dockerignore`, `docker-stack.yml`.
+
+A imagem usa `output: standalone`. O conteúdo editável (`data/content.json`)
+e as imagens (`public/uploads`) ficam em **volumes nomeados**, então persistem
+entre deploys e reinícios. O serviço é fixado em um nó (`placement.constraints`)
+para os volumes locais ficarem sempre no mesmo lugar.
+
+```bash
+# 1. No nó manager, construa a imagem:
+docker build -t spaebeauty:latest .
+
+# 2. Exporte as variáveis e faça o deploy da stack:
+export ADMIN_PASSWORD='senha-forte-aqui'
+export SESSION_SECRET='string-bem-longa-e-aleatoria'
+export SITE_URL='https://spaebeautypiraquara.com.br'
+docker stack deploy -c docker-stack.yml spaebeauty
+```
+
+Antes do primeiro deploy, ajuste no `docker-stack.yml`:
+- o **domínio** na label `traefik.http.routers.spaebeauty.rule`;
+- a rede externa (`network_swarm_public`) e o resolver (`letsencryptresolver`)
+  já batem com o Traefik atual.
+
+> Ambiente multi-nó? Envie a imagem para um registry e troque `image:` na stack.

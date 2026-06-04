@@ -1,0 +1,65 @@
+version: "3.7"
+
+# ============================================================
+# Stack do site Spa & Beauty para Docker Swarm + Traefik
+#
+# Pré-requisitos (já existentes no seu ambiente):
+#   - Rede externa:   network_swarm_public
+#   - Traefik com entrypoint "websecure" e resolver "letsencryptresolver"
+#
+# Deploy:
+#   1) Construa a imagem no nó manager:
+#        docker build -t spaebeauty:latest .
+#      (multi-nó? envie para um registry e troque "image" abaixo)
+#   2) Exporte as variáveis e faça o deploy:
+#        export ADMIN_PASSWORD='senha-forte'
+#        export SESSION_SECRET='string-bem-longa-aleatoria'
+#        export SITE_URL='https://spaebeautypiraquara.com.br'
+#        docker stack deploy -c docker-stack.yml spaebeauty
+# ============================================================
+
+services:
+  web:
+    image: spaebeauty:latest
+    environment:
+      - NODE_ENV=production
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - SESSION_SECRET=${SESSION_SECRET}
+      - SITE_URL=${SITE_URL}
+    volumes:
+      # Persistência do conteúdo editável e das imagens enviadas pelo painel.
+      - vol_spaebeauty_data:/app/data
+      - vol_spaebeauty_uploads:/app/public/uploads
+    networks:
+      - network_swarm_public
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          # Fixa o serviço em um nó para os volumes locais persistirem sempre
+          # no mesmo lugar. Ajuste se quiser fixar em outro nó específico.
+          - node.role == manager
+      labels:
+        - "traefik.enable=true"
+        - "traefik.docker.network=network_swarm_public"
+        # ⚠️ Troque pelo domínio definitivo da clínica:
+        - "traefik.http.routers.spaebeauty.rule=Host(`spaebeautypiraquara.com.br`) || Host(`www.spaebeautypiraquara.com.br`)"
+        - "traefik.http.routers.spaebeauty.entrypoints=websecure"
+        - "traefik.http.routers.spaebeauty.tls.certresolver=letsencryptresolver"
+        # Em Swarm o Traefik precisa saber a porta interna do serviço:
+        - "traefik.http.services.spaebeauty.loadbalancer.server.port=3000"
+        # (Opcional) Redireciona www -> domínio raiz (canônico p/ SEO):
+        - "traefik.http.routers.spaebeauty.middlewares=spaebeauty-www"
+        - "traefik.http.middlewares.spaebeauty-www.redirectregex.regex=^https://www\\.(.*)"
+        - "traefik.http.middlewares.spaebeauty-www.redirectregex.replacement=https://$${1}"
+        - "traefik.http.middlewares.spaebeauty-www.redirectregex.permanent=true"
+
+volumes:
+  vol_spaebeauty_data:
+  vol_spaebeauty_uploads:
+
+networks:
+  network_swarm_public:
+    external: true
+    name: network_swarm_public

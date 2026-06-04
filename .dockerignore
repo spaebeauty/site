@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+.git
+.gitignore
+.env*.local
+npm-debug.log*
+.DS_Store
+README.md
+planejamento-landing-page-seo.md
+.agents
+.claude
+docker-stack.yml
+Dockerfile
+.dockerignore
