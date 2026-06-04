@@ -1,0 +1,136 @@
+/* ============================================================
+   Detalhe do procedimento — usado na página e no modal
+   ============================================================ */
+
+/* ---------- Página dedicada ---------- */
+.proc-page {
+  min-height: 100vh;
+  padding: 120px 0 90px;
+  background:
+    radial-gradient(900px 500px at 90% -10%, rgba(216, 180, 168, 0.25), transparent 60%),
+    var(--cream);
+}
+.proc-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--taupe);
+  margin-bottom: 28px;
+}
+.proc-breadcrumb a:hover { color: var(--rose-deep); }
+.proc-back { margin-top: 40px; }
+
+/* ---------- Conteúdo (compartilhado) ---------- */
+.pd {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(24px, 5vw, 56px);
+  align-items: start;
+}
+.pd-media { position: sticky; top: 100px; }
+.pd-img,
+.pd-media .media-placeholder {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.pd-cat { display: block; margin-bottom: 10px; }
+.pd-title {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  margin-bottom: 1.2rem;
+  line-height: 1.05;
+}
+.pd-desc { color: var(--text-muted); font-size: 1.08rem; margin-bottom: 2rem; }
+.pd-sub {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(58, 44, 38, 0.12);
+}
+.pd-benefits {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin-bottom: 2.2rem;
+}
+.pd-benefits li {
+  position: relative;
+  padding-left: 32px;
+  color: var(--espresso);
+}
+.pd-benefits li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--nude);
+  color: var(--rose-deep);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.pd-cta { margin-bottom: 0.8rem; }
+.pd-note { font-size: 0.88rem; color: var(--taupe); }
+
+/* ---------- Modal interceptado ---------- */
+.pd-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(40, 28, 23, 0.55);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  animation: pd-fade 0.25s ease;
+}
+.pd-modal {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 4vw, 44px);
+  box-shadow: 0 40px 90px -30px rgba(40, 28, 23, 0.7);
+  animation: pd-pop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pd-modal .pd { grid-template-columns: 0.9fr 1.1fr; }
+.pd-modal .pd-media { position: static; }
+.pd-modal .pd-img,
+.pd-modal .pd-media .media-placeholder { height: 320px; }
+.pd-modal .pd-title { font-size: clamp(2rem, 4vw, 2.8rem); }
+.pd-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: var(--espresso);
+  font-size: 1rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.pd-close:hover { transform: rotate(90deg); background: var(--nude); }
+
+@keyframes pd-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pd-pop { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 760px) {
+  .pd { grid-template-columns: 1fr; }
+  .pd-media { position: static; }
+  .pd-img, .pd-media .media-placeholder { height: 260px; }
+  .pd-modal .pd { grid-template-columns: 1fr; }
+}

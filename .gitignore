@@ -1,0 +1,14 @@
+/node_modules
+/.next
+/out
+next-env.d.ts
+.env*.local
+.env
+.DS_Store
+
+# Configurações locais da máquina
+.claude/settings.local.json
+
+# Observação: as imagens enviadas pelo painel (public/uploads) SÃO versionadas
+# de propósito, pois o site usa armazenamento em arquivo e elas são necessárias
+# para o deploy. Novos uploads feitos no servidor não voltam para o git.
