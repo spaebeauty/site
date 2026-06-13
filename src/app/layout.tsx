@@ -42,6 +42,10 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "pt_BR",
     },
     robots: { index: true, follow: true },
+    icons: {
+      icon: "/favicon.png",
+      apple: "/favicon.png",
+    },
   };
 }
 
