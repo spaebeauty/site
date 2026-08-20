@@ -10,7 +10,7 @@ version: "3.7"
 #   4) Em "Environment variables", cadastre (Add an environment variable):
 #        ADMIN_PASSWORD   = senha forte do painel /admin
 #        SESSION_SECRET   = string longa e aleatoria (assina o cookie de sessao)
-#        SITE_URL         = https://tatianespaebeauty.com.br
+#        SITE_URL         = https://spaebeauty.com.br
 #   5) Deploy the stack
 #
 # Para atualizar depois de um novo push da imagem:
@@ -72,7 +72,7 @@ services:
       labels:
         - "traefik.enable=true"
         - "traefik.docker.network=network_swarm_public"
-        - "traefik.http.routers.spaebeauty.rule=Host(`tatianespaebeauty.com.br`) || Host(`www.tatianespaebeauty.com.br`)"
+        - "traefik.http.routers.spaebeauty.rule=Host(`spaebeauty.com.br`) || Host(`www.spaebeauty.com.br`)"
         - "traefik.http.routers.spaebeauty.entrypoints=websecure"
         - "traefik.http.routers.spaebeauty.tls.certresolver=letsencryptresolver"
         # Em Swarm o Traefik precisa saber a porta interna do servico:
