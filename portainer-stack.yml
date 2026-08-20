@@ -1,0 +1,94 @@
+version: "3.7"
+
+# ============================================================
+# Spa & Beauty — stack para colar no Portainer (Swarm + Traefik)
+#
+# Como usar no Portainer:
+#   1) Stacks -> Add stack -> Web editor
+#   2) Nome: spaebeauty
+#   3) Cole este arquivo
+#   4) Em "Environment variables", cadastre (Add an environment variable):
+#        ADMIN_PASSWORD   = senha forte do painel /admin
+#        SESSION_SECRET   = string longa e aleatoria (assina o cookie de sessao)
+#        SITE_URL         = https://tatianespaebeauty.com.br
+#   5) Deploy the stack
+#
+# Para atualizar depois de um novo push da imagem:
+#   Stacks -> spaebeauty -> Editor -> "Update the stack"
+#   com a opcao "Re-pull image" LIGADA (senao o Swarm reaproveita a
+#   imagem antiga que ja esta no no).
+#
+# Pre-requisitos do ambiente (ja existentes):
+#   - rede externa: network_swarm_public
+#   - Traefik com entrypoint "websecure" e resolver "letsencryptresolver"
+# ============================================================
+
+services:
+  web:
+    # Imagem publicada no Docker Hub (publica, nao exige login no Portainer).
+    # Troque "latest" pela tag do commit (ex.: 86fb948) quando quiser fixar
+    # uma versao exata em vez de sempre pegar a mais recente.
+    image: crash125616/spaebeauty:latest
+
+    environment:
+      - NODE_ENV=production
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - SESSION_SECRET=${SESSION_SECRET}
+      - SITE_URL=${SITE_URL}
+
+    volumes:
+      # Persistem o conteudo editado pelo painel e as fotos enviadas.
+      # Sem isso, toda atualizacao da imagem apagaria as edicoes da clinica.
+      - vol_spaebeauty_data:/app/data
+      - vol_spaebeauty_uploads:/app/public/uploads
+
+    networks:
+      - network_swarm_public
+
+    # Marca o container como healthy so depois que o Next responde de fato.
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          # Fixa o servico em um no para os volumes locais persistirem
+          # sempre no mesmo lugar. Ajuste se quiser outro no.
+          - node.role == manager
+      restart_policy:
+        condition: on-failure
+        delay: 10s
+        max_attempts: 3
+      update_config:
+        order: start-first
+        failure_action: rollback
+        delay: 10s
+      labels:
+        - "traefik.enable=true"
+        - "traefik.docker.network=network_swarm_public"
+        - "traefik.http.routers.spaebeauty.rule=Host(`tatianespaebeauty.com.br`) || Host(`www.tatianespaebeauty.com.br`)"
+        - "traefik.http.routers.spaebeauty.entrypoints=websecure"
+        - "traefik.http.routers.spaebeauty.tls.certresolver=letsencryptresolver"
+        # Em Swarm o Traefik precisa saber a porta interna do servico:
+        - "traefik.http.services.spaebeauty.loadbalancer.server.port=3000"
+        # Redireciona www -> dominio raiz (canonico para SEO).
+        # O $$ e proposital: escapa a interpolacao do Portainer/Swarm.
+        - "traefik.http.routers.spaebeauty.middlewares=spaebeauty-www"
+        - "traefik.http.middlewares.spaebeauty-www.redirectregex.regex=^https://www\\.(.*)"
+        - "traefik.http.middlewares.spaebeauty-www.redirectregex.replacement=https://$${1}"
+        - "traefik.http.middlewares.spaebeauty-www.redirectregex.permanent=true"
+
+volumes:
+  vol_spaebeauty_data:
+  vol_spaebeauty_uploads:
+
+networks:
+  network_swarm_public:
+    external: true
+    name: network_swarm_public
