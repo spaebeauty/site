@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { InstagramIcon } from "@/components/InstagramIcon";
 
 const links = [
   { href: "#sobre", label: "Quem somos" },
@@ -14,10 +15,12 @@ export function Header({
   brand,
   whatsapp,
   message,
+  instagram,
 }: {
   brand: string;
   whatsapp: string;
   message: string;
+  instagram?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -44,6 +47,17 @@ export function Header({
               {l.label}
             </a>
           ))}
+          {instagram && (
+            <a
+              className="nav-ig-mobile"
+              href={instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+            >
+              <InstagramIcon size={17} /> Instagram
+            </a>
+          )}
           <a
             className="btn btn-primary nav-cta-mobile"
             href={href}
@@ -54,14 +68,28 @@ export function Header({
           </a>
         </nav>
 
-        <a
-          className="btn btn-primary nav-cta"
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Fale conosco
-        </a>
+        <div className="nav-actions">
+          {instagram && (
+            <a
+              className="nav-ig"
+              href={instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${brand} no Instagram`}
+              title="Siga no Instagram"
+            >
+              <InstagramIcon />
+            </a>
+          )}
+          <a
+            className="btn btn-primary nav-cta"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Fale conosco
+          </a>
+        </div>
 
         <button
           className="nav-toggle"

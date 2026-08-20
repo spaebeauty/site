@@ -5,6 +5,8 @@ import { Reveal } from "@/components/Reveal";
 import { Media } from "@/components/Media";
 import { WhatsappFloat } from "@/components/WhatsappFloat";
 import { Faq } from "@/components/Faq";
+import { ServiceCategories, type ServiceCategory } from "@/components/ServiceCategories";
+import { InstagramIcon } from "@/components/InstagramIcon";
 import { faqItems } from "@/lib/faq";
 import "./landing.css";
 
@@ -21,6 +23,39 @@ export default async function Home() {
   const corporal = c.procedures.filter((p) => p.category === "Corporal");
   const bemEstar = c.procedures.filter((p) => p.category === "Bem-estar");
   const posOp = c.procedures.find((p) => p.category === "Pós-Operatório");
+
+  /* Capa de cada categoria: usa a foto do procedimento de referência.
+     Para trocar, basta apontar outro slug aqui (ou, no futuro, ler de
+     um campo próprio editável no painel). */
+  const cover = (slug: string, fallback?: string) =>
+    c.procedures.find((p) => p.slug === slug)?.image ?? fallback;
+
+  const categories: ServiceCategory[] = [
+    {
+      key: "facial",
+      title: "Estética Facial",
+      tagline:
+        "Limpeza, peeling e renovação para uma pele lisa, uniforme e iluminada.",
+      image: cover("limpeza-de-pele-piraquara", facial[0]?.image),
+      items: facial,
+    },
+    {
+      key: "corporal",
+      title: "Estética Corporal & Modelagem",
+      tagline:
+        "Modelagem, tonificação e redução de medidas com resultado visível.",
+      image: cover("massagem-modeladora-piraquara", corporal[0]?.image),
+      items: corporal,
+    },
+    {
+      key: "bem-estar",
+      title: "Bem-Estar",
+      tagline:
+        "Relaxamento profundo e equilíbrio para o corpo e para a mente.",
+      image: cover("cone-hindu-piraquara", bemEstar[0]?.image),
+      items: bemEstar,
+    },
+  ].filter((cat) => cat.items.length > 0);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -71,6 +106,7 @@ export default async function Home() {
         brand={c.brand.name}
         whatsapp={c.contact.whatsapp}
         message={c.contact.whatsappMessage}
+        instagram={c.contact.instagram}
       />
 
       {/* ---------- HERO ---------- */}
@@ -158,14 +194,12 @@ export default async function Home() {
             <h2>Beleza e bem-estar sob medida</h2>
             <p>
               Tratamentos faciais e corporais com técnica, carinho e resultados
-              que valorizam a sua autoestima. Toque em um serviço para ver os
-              detalhes.
+              que valorizam a sua autoestima. Escolha uma categoria para ver os
+              tratamentos.
             </p>
           </div>
 
-          <ProcedureGroup title="Estética Facial" items={facial} />
-          <ProcedureGroup title="Estética Corporal &amp; Modelagem" items={corporal} />
-          <ProcedureGroup title="Bem-Estar" items={bemEstar} />
+          <ServiceCategories categories={categories} />
         </div>
       </section>
 
@@ -320,6 +354,18 @@ export default async function Home() {
             <p className="footer-tag">
               {c.brand.tagline} — Estética facial e corporal em Piraquara.
             </p>
+            {c.contact.instagram && (
+              <a
+                className="footer-social"
+                href={c.contact.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${c.brand.name} no Instagram`}
+              >
+                <InstagramIcon size={17} />
+                <span>Siga no Instagram</span>
+              </a>
+            )}
           </div>
           <div className="footer-col">
             <h5>Contato</h5>
@@ -333,6 +379,11 @@ export default async function Home() {
             <a href="#pos-operatorio">Pós-Operatório</a>
             <a href="#depoimentos">Depoimentos</a>
             <a href="#localizacao">Localização</a>
+            {c.contact.instagram && (
+              <a href={c.contact.instagram} target="_blank" rel="noopener noreferrer">
+                Instagram
+              </a>
+            )}
           </div>
         </div>
         <div className="container footer-bottom">
@@ -355,39 +406,6 @@ export default async function Home() {
 }
 
 /* ---------- Subcomponentes ---------- */
-
-function ProcedureGroup({
-  title,
-  items,
-}: {
-  title: string;
-  items: { id: string; slug: string; name: string; description: string; image?: string }[];
-}) {
-  if (!items.length) return null;
-  return (
-    <div className="proc-group">
-      <h3 className="proc-group-title" dangerouslySetInnerHTML={{ __html: title }} />
-      <div className="proc-grid">
-        {items.map((p, i) => (
-          <Reveal key={p.id} delay={i * 0.05} className="proc-card">
-            <Link className="proc-card-link" href={`/procedimentos/${p.slug}`} scroll={false}>
-              <div className="proc-thumb">
-                <Media src={p.image} alt={p.name} className="proc-img" />
-              </div>
-              <div className="proc-body">
-                <h4>{p.name}</h4>
-                <p>{p.description}</p>
-                <span className="proc-link">
-                  Ver detalhes <Arrow small />
-                </span>
-              </div>
-            </Link>
-          </Reveal>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function Arrow({ small }: { small?: boolean }) {
   const s = small ? 14 : 18;

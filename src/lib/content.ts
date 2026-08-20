@@ -48,7 +48,7 @@ export type Content = {
 
 const DATA_PATH = path.join(process.cwd(), "data", "content.json");
 
-let cache: Content | null = null;
+let cache: Content | null = null; // v2
 
 export async function getContent(): Promise<Content> {
   if (cache) return cache;
@@ -118,7 +118,7 @@ export const seed: Content = {
     whatsappMessage: "Olá! Vim pelo site e gostaria de agendar uma avaliação.",
     address: "Rua Francisca Úrsula Simião, 329 — Vila Juliana, Piraquara/PR",
     hours: "Segunda a Sábado — somente com hora marcada",
-    instagram: "",
+    instagram: "https://www.instagram.com/spaebeautycentrodeestetica/",
     mapsEmbed:
       "https://www.google.com/maps?q=Rua+Francisca+%C3%9Arsula+Simi%C3%A3o,+329,+Vila+Juliana,+Piraquara+PR&output=embed",
     googleReviewsUrl:
