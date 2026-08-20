@@ -14,7 +14,7 @@ version: "3.7"
 #   2) Exporte as variáveis e faça o deploy:
 #        export ADMIN_PASSWORD='senha-forte'
 #        export SESSION_SECRET='string-bem-longa-aleatoria'
-#        export SITE_URL='https://spaebeautypiraquara.com.br'
+#        export SITE_URL='https://tatianespaebeauty.com.br'
 #        docker stack deploy -c docker-stack.yml spaebeauty
 # ============================================================
 
@@ -44,7 +44,7 @@ services:
         - "traefik.enable=true"
         - "traefik.docker.network=network_swarm_public"
         # ⚠️ Troque pelo domínio definitivo da clínica:
-        - "traefik.http.routers.spaebeauty.rule=Host(`spaebeautypiraquara.com.br`) || Host(`www.spaebeautypiraquara.com.br`)"
+        - "traefik.http.routers.spaebeauty.rule=Host(`tatianespaebeauty.com.br`) || Host(`www.tatianespaebeauty.com.br`)"
         - "traefik.http.routers.spaebeauty.entrypoints=websecure"
         - "traefik.http.routers.spaebeauty.tls.certresolver=letsencryptresolver"
         # Em Swarm o Traefik precisa saber a porta interna do serviço:

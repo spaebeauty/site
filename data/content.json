@@ -11,7 +11,7 @@
   "about": {
     "title": "Quem somos?",
     "text": "Oferecemos um refúgio perfeito para você relaxar, se revitalizar e se reconectar. Cada atendimento é exclusivo e personalizado, com protocolos seguros e toda a atenção que você merece — para que saia renovada(a) e com a autoestima lá em cima.",
-    "image": ""
+    "image": "/uploads/1781320349448-c2ie4gr0.png"
   },
   "contact": {
     "phone": "41998639063",
@@ -19,9 +19,9 @@
     "whatsappMessage": "Olá! Vim pelo site e gostaria de agendar uma avaliação.",
     "address": "Rua Francisca Úrsula Simião, 329 — Vila Juliana, Piraquara/PR",
     "hours": "Segunda a Sábado — somente com hora marcada",
-    "instagram": "",
+    "instagram": "https://www.instagram.com/spaebeautycentrodeestetica/",
     "mapsEmbed": "https://www.google.com/maps?q=Rua+Francisca+%C3%9Arsula+Simi%C3%A3o,+329,+Vila+Juliana,+Piraquara+PR&output=embed",
-    "googleReviewsUrl": "https://www.google.com/search?q=spa+e+beaty&oq=spa&gs_lcrp=EgZjaHJvbWUqBggBEEUYOzIUCAAQRRgUGDkYhwIYsQMYyQMYgAQyBggBEEUYOzIICAIQRRgnGDsyDQgDEAAYkgMYgAQYigUyDQgEEAAYkgMYgAQYigUyDAgFEAAYQxiABBiKBTIGCAYQRRg9MgYIBxBFGDzSAQgxOTA1ajBqOagCBrACAfEFv5XuNgv2XIw&sourceid=chrome&ie=UTF-8#sv=CAESzQEKuQEStgEKd0FNbjMteVFQUHYzRWc5Y3h6UGs3T3VzX0h5cHZyQ3YwbWZmQm5WNlRkaktodU1MWTV2SHZXcFVPVWJkZjBxbnFJUGExWVBYaDNfeHR5SmE5bV82Y3pydDV5ZG1XY3pBb1M2TU40eVlLd0pkeTZsTE5oQ2ZqUHRzEhdkWlVoYXIzQVBPdWw1T1VQeXVXcS1RcxoiQUpLTEZtSVBvbDZwQlRvTWQtM0NkcDJLYmRqNFhlVkJKURIEODA1MRoBMyoAMAA4AUAAGAAgp7nLOEoCEAI"
+    "googleReviewsUrl": "https://www.google.com/search?q=spa+e+beaty&oq=spa&gs_lcrp=EgZjaHJvbWUqBggBEEUYOzIUCAAQRRgUGDkYhwIYsQMYyQMYgAQyBggBEEUYOzIICAIQRRgnGDsyDQgDEAAYkgMYgAQYigUyDQgEEAAYkgMYgAQYigUyDAgFEAAYQxiABBiKBTIGCAYQRRg9MgYIBxBFGDzSAQgxOTA1ajBqOagCBrACAfEFv5XuNgv2XIw&sourceid=chrome&ie=UTF-8#sv=CAESzQEKuQEStgEKd0FNbjMteVFBUHYzRWc5Y3h6UGs3T3VzX0h5cHZyQ3YwbWZmQm5WNlRkaktodU1MWTV2SHZXcFVPVWJkZjBxbnFJUGExWVBYaDNfeHR5SmE5bV82Y3pydDV5ZG1XY3pBb1M2TU40eVlLd0pkeTZsTE5oQ2ZqUHRzEhdkWlVoYXIzQVBPdWw1T1VQeXVXcS1RcxoiQUpLTEZtSVBvbDZwQlRvTWQtM0NkcDJLYmRqNFhlVkJKURIEODA1MRoBMyoAMAA4AUAAGAAgp7nLOEoCEAI"
   },
   "procedures": [
     {
@@ -29,8 +29,8 @@
       "slug": "limpeza-de-pele-piraquara",
       "name": "Limpeza de Pele Profunda",
       "category": "Facial",
-      "description": "Remove cravos, impurezas e células mortas, desobstruindo os poros e devolvendo o frescor à sua pele.",
-      "details": "A limpeza de pele profunda é o primeiro passo para uma pele saudável e bonita. O procedimento higieniza profundamente, remove cravos, espinhas, células mortas e impurezas acumuladas, desobstruindo os poros e preparando a pele para absorver melhor os tratamentos. Ideal para controlar a oleosidade, prevenir a acne e renovar o viço do rosto. Na avaliação, identificamos o seu tipo de pele e personalizamos cada etapa — da esfoliação à hidratação final.",
+      "description": "Renovação profunda com peeling de diamante que remove células mortas, desobstrui os poros e deixa a pele mais lisa, iluminada e saudável.",
+      "details": "A limpeza de pele com peeling de diamante promove uma renovação profunda, removendo células mortas, desobstruindo os poros e deixando a pele mais lisa, iluminada e saudável.",
       "benefits": [
         "Remove cravos, espinhas e impurezas",
         "Desobstrui os poros e controla a oleosidade",
@@ -45,8 +45,8 @@
       "slug": "peeling-quimico-piraquara",
       "name": "Peeling Químico Facial",
       "category": "Facial",
-      "description": "Renovação celular que reduz manchas, marcas de acne e linhas finas, estimulando o colágeno.",
-      "details": "O peeling químico é um tratamento de renovação celular que aplica ativos específicos na pele para acelerar a troca das camadas superficiais. O resultado é uma pele mais uniforme, com redução de manchas, marcas de acne, melasma e linhas finas, além do estímulo natural à produção de colágeno. O protocolo é totalmente personalizado conforme o seu tipo de pele e objetivo, com profundidade ajustada para a sua segurança.",
+      "description": "A limpeza de pele associada ao peeling químico promove renovação profunda, removendo impurezas e células mortas, melhorando a textura e uniformizando o tom da pele.",
+      "details": "A limpeza de pele associada ao peeling químico promove uma renovação profunda, removendo impurezas e células mortas, melhorando a textura, uniformizando o tom e deixando a pele mais saudável e iluminada.",
       "benefits": [
         "Reduz manchas, melasma e marcas de acne",
         "Suaviza linhas finas e rugas",
@@ -57,12 +57,28 @@
       "image": "/uploads/1780605468868-0cfuwt88.jpg"
     },
     {
+      "id": "mgm9xk2p",
+      "slug": "microagulhamento-piraquara",
+      "name": "Microagulhamento",
+      "category": "Facial",
+      "description": "Estimula a produção natural de colágeno com microagulhas, melhorando manchas, cicatrizes de acne, poros dilatados e flacidez da pele.",
+      "details": "O microagulhamento é um procedimento minimamente invasivo que utiliza microagulhas para criar microcanais na pele, estimulando a produção natural de colágeno e elastina. Indicado para tratar manchas, cicatrizes de acne, poros dilatados, flacidez e melhorar a textura geral da pele. Os resultados são progressivos e aparecem nas semanas seguintes ao procedimento.",
+      "benefits": [
+        "Estimula a produção de colágeno e elastina",
+        "Reduz manchas e cicatrizes de acne",
+        "Melhora poros dilatados e textura da pele",
+        "Trata flacidez e linhas finas",
+        "Potencializa a absorção de ativos tópicos"
+      ],
+      "image": "/uploads/microagulhamento.png"
+    },
+    {
       "id": "pxjuhvyf",
       "slug": "massagem-modeladora-piraquara",
       "name": "Massagem Modeladora",
       "category": "Corporal",
-      "description": "Técnica manual que ajuda a modelar o corpo, reduzir medidas, combater a celulite e a retenção de líquidos.",
-      "details": "A massagem modeladora é uma técnica manual intensa e direcionada que atua no contorno corporal. Com manobras firmes, ajuda a mobilizar a gordura localizada, combater a celulite, reduzir medidas e melhorar a retenção de líquidos. Também ativa a circulação, oxigena os tecidos e deixa a pele mais firme e tonificada. Os resultados aparecem de forma progressiva e são potencializados quando associada à Corrente Russa e a hábitos saudáveis.",
+      "description": "Ajuda a reduzir medidas, melhorar o contorno corporal e ativar a circulação, com resultados visíveis desde as primeiras sessões.",
+      "details": "A massagem modeladora ajuda a reduzir medidas, melhorar o contorno corporal e ativar a circulação, proporcionando resultados visíveis desde as primeiras sessões.",
       "benefits": [
         "Ajuda a reduzir medidas e modelar o corpo",
         "Combate a celulite e a gordura localizada",
@@ -77,8 +93,8 @@
       "slug": "corrente-russa-piraquara",
       "name": "Corrente Russa",
       "category": "Corporal",
-      "description": "Eletroestimulação que tonifica a musculatura, combate a flacidez e define o corpo — a ginástica passiva.",
-      "details": "A Corrente Russa é uma eletroestimulação muscular que provoca contrações semelhantes às de um exercício físico — por isso é conhecida como ginástica passiva. Tonifica e fortalece a musculatura, combate a flacidez e ajuda na definição do corpo. A intensidade é sempre ajustada ao seu conforto e o tratamento costuma ser combinado com a massagem modeladora para potencializar os resultados.",
+      "description": "Técnica que estimula os músculos através de impulsos elétricos, ajudando na tonificação, definição e melhora do contorno corporal.",
+      "details": "A corrente russa é uma técnica que estimula os músculos através de impulsos elétricos, ajudando na tonificação, definição e melhora do contorno corporal.",
       "benefits": [
         "Tonifica e fortalece a musculatura",
         "Combate a flacidez corporal",
@@ -93,8 +109,8 @@
       "slug": "pump-up-levanta-bumbum-piraquara",
       "name": "Pump Up — Levanta Bumbum",
       "category": "Corporal",
-      "description": "Procedimento não invasivo que estimula os glúteos com sucção e massagem, com efeito lifting imediato.",
-      "details": "O Pump Up é o procedimento não invasivo que levanta e empina os glúteos sem cirurgia. Com um aparelho de sucção e massagem, estimula a região glútea por compressão e descompressão, ativando a circulação, o sistema linfático e a produção de colágeno. O efeito lifting, com mais volume e firmeza, é imediato — porém temporário, por isso indicamos sessões regulares para manter o resultado.",
+      "description": "Tratamento que estimula a circulação e proporciona efeito lifting nos glúteos, deixando-os mais firmes, volumosos e definidos já na primeira sessão.",
+      "details": "O Pump Up é um tratamento que estimula a circulação e proporciona efeito lifting nos glúteos, deixando-os mais firmes, volumosos e definidos já na primeira sessão.",
       "benefits": [
         "Efeito lifting imediato nos glúteos",
         "Mais volume e firmeza no bumbum",
@@ -109,8 +125,8 @@
       "slug": "ventosaterapia-piraquara",
       "name": "Ventosaterapia Corporal",
       "category": "Corporal",
-      "description": "As ventosas ativam a circulação, ajudam a soltar a gordura localizada e melhoram a celulite e as estrias.",
-      "details": "A ventosaterapia utiliza copos de sucção que criam um vácuo sobre a pele, puxando suavemente os tecidos. Essa ação ativa a circulação sanguínea e linfática, ajuda a mobilizar a gordura localizada, melhora o aspecto da celulite e das estrias e contribui para desinchar o corpo, eliminando líquidos e toxinas. Um tratamento não invasivo com resultados visíveis na firmeza e na textura da pele.",
+      "description": "Técnica com ventosas para melhorar a circulação, aliviar dores musculares e articulares, liberar toxinas e fortalecer o sistema imunológico.",
+      "details": "A ventosaterapia utiliza ventosas para melhorar a circulação, aliviar dores musculares e articulares, liberar toxinas e fortalecer o sistema imunológico.",
       "benefits": [
         "Melhora o aspecto da celulite e estrias",
         "Ajuda a mobilizar a gordura localizada",
@@ -127,7 +143,7 @@
       "category": "Pós-Operatório",
       "featured": true,
       "description": "Recuperação mais rápida e confortável após cirurgia plástica: reduz inchaço, previne fibroses e alivia dores.",
-      "details": "A drenagem linfática pós-operatória é fundamental para uma recuperação mais rápida, confortável e segura após cirurgias plásticas como lipoaspiração, abdominoplastia e mamoplastia. Com manobras suaves e técnica especializada, estimula o sistema linfático a eliminar o líquido retido, reduz o inchaço, previne fibroses e aderências, alivia dores e potencializa o resultado final da sua cirurgia. As sessões iniciam após a liberação médica — geralmente entre o 5º e o 8º dia — e o protocolo é adaptado a cada fase da sua recuperação.",
+      "details": "A drenagem linfática pós-operatória é fundamental para uma recuperação mais rápida, confortável e segura após cirurgias plásticas. Com manobras suaves e técnica especializada, estimula o sistema linfático a eliminar o líquido retido, reduz o inchaço, previne fibroses e aderências, alivia dores e potencializa o resultado final da sua cirurgia.",
       "benefits": [
         "Reduz o inchaço e o líquido retido",
         "Previne fibroses e aderências",
@@ -142,8 +158,8 @@
       "slug": "cone-hindu-piraquara",
       "name": "Cone Hindú",
       "category": "Bem-estar",
-      "description": "Técnica milenar de relaxamento com calor suave na região auricular, para bem-estar e alívio das tensões.",
-      "details": "O Cone Hindú é uma técnica milenar de relaxamento que utiliza o calor suave de cones naturais aplicados na região dos ouvidos. O ritual proporciona uma profunda sensação de bem-estar, ajuda a aliviar tensões e cria um momento de pausa e autocuidado para a mente. É um procedimento de relaxamento e bem-estar — uma experiência sensorial para desacelerar.",
+      "description": "Promove sensação de limpeza profunda, auxilia na desobstrução dos canais auriculares, alivia pressões e proporciona relaxamento intenso e equilíbrio energético.",
+      "details": "O Cone Hindú promove uma sensação de limpeza profunda, auxiliando na desobstrução dos canais auriculares, alívio de pressões e proporcionando relaxamento intenso e equilíbrio energético.",
       "benefits": [
         "Relaxamento profundo e alívio de tensões",
         "Sensação de bem-estar e leveza",
