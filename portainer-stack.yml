@@ -28,7 +28,7 @@ services:
     # Imagem publicada no Docker Hub (publica, nao exige login no Portainer).
     # Troque "latest" pela tag do commit (ex.: 86fb948) quando quiser fixar
     # uma versao exata em vez de sempre pegar a mais recente.
-    image: crash125616/spaebeauty:latest
+    image: tatianeribeiro682/spaebeauty:latest
 
     environment:
       - NODE_ENV=production
