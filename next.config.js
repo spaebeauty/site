@@ -10,24 +10,11 @@ const nextConfig = {
     // As fotos nunca são exibidas em slot maior que ~1400px neste layout.
     imageSizes: [64, 96, 128, 256, 384],
     deviceSizes: [360, 480, 640, 828, 1080, 1200, 1400, 1920],
-    // Mantém a variante otimizada em cache por 30 dias antes de refazer.
+    /* Controla o Cache-Control das variantes. O otimizador escreve esse
+       header sozinho (public, max-age=<ttl>, must-revalidate) e ignora um
+       headers() customizado para /_next/image — testado: o custom não
+       sobrescreve. Então é aqui que se ajusta o cache, não lá. */
     minimumCacheTTL: 60 * 60 * 24 * 30,
-  },
-
-  async headers() {
-    return [
-      {
-        // As URLs de /_next/image carregam hash do tamanho e da qualidade,
-        // então podem ser cacheadas agressivamente pelo navegador.
-        source: "/_next/image",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
-    ];
   },
 };
 
