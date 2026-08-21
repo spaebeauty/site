@@ -61,6 +61,16 @@ services:
           # Fixa o servico em um no para os volumes locais persistirem
           # sempre no mesmo lugar. Ajuste se quiser outro no.
           - node.role == manager
+      resources:
+        limits:
+          cpus: "1.0"
+          # O otimizador de imagens do Next decodifica o arquivo em RAM
+          # antes de gerar cada variante. 512M estoura com foto grande;
+          # 1024M dá folga sem desperdicar a VPS.
+          memory: 1024M
+        reservations:
+          cpus: "0.25"
+          memory: 256M
       restart_policy:
         condition: on-failure
         delay: 10s

@@ -112,7 +112,12 @@ export default async function Home() {
       {/* ---------- HERO ---------- */}
       <section className="hero">
         <div className="hero-media arc-bottom">
-          <Media src={c.hero.image} alt="Ambiente da clínica de estética" />
+          <Media
+            src={c.hero.image}
+            alt="Ambiente da clínica de estética"
+            sizes="100vw"
+            priority
+          />
           <div className="hero-overlay" />
         </div>
         <div className="hero-content">
@@ -181,6 +186,7 @@ export default async function Home() {
               alt="Espaço da clínica"
               label="Nosso espaço"
               className="about-img"
+              sizes="(max-width: 900px) 100vw, 50vw"
             />
           </Reveal>
         </div>
@@ -237,6 +243,7 @@ export default async function Home() {
                 alt={posOp.name}
                 label="Pós-operatório"
                 className="posop-img"
+                sizes="(max-width: 900px) 100vw, 50vw"
               />
             </Reveal>
           </div>

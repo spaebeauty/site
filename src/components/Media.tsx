@@ -1,21 +1,43 @@
+import Image from "next/image";
+
 /* Exibe a imagem quando existir; caso contrário, um placeholder
    elegante com gradiente da marca + rótulo. Assim a página fica
-   bonita mesmo antes de a profissional subir as fotos reais. */
+   bonita mesmo antes de a profissional subir as fotos reais.
+
+   Usa next/image em modo `fill`: o Next redimensiona e converte para
+   WebP/AVIF sob demanda, servindo só o tamanho que aquele slot precisa.
+   Por isso todo container que envolve um Media precisa ter
+   `position: relative` (ou absolute/sticky) e uma altura definida. */
 
 export function Media({
   src,
   alt,
   label,
   className,
+  sizes = "100vw",
+  priority = false,
 }: {
   src?: string;
   alt: string;
   label?: string;
   className?: string;
+  /** Largura que a imagem ocupa no layout, por breakpoint. Evita que o
+      navegador baixe uma variante maior do que o slot realmente usa. */
+  sizes?: string;
+  /** Só para imagens acima da dobra (o hero). Desliga o lazy loading. */
+  priority?: boolean;
 }) {
   if (src) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt={alt} className={className} loading="lazy" />;
+    return (
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        priority={priority}
+        className={className}
+      />
+    );
   }
   return (
     <div className={`media-placeholder ${className || ""}`} aria-label={alt}>

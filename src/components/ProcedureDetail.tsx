@@ -18,6 +18,7 @@ export function ProcedureDetail({
           alt={procedure.name}
           label={procedure.category}
           className="pd-img"
+          sizes="(max-width: 760px) 100vw, 45vw"
         />
       </div>
       <div className="pd-body">

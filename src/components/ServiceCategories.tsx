@@ -51,7 +51,13 @@ export function ServiceCategories({ categories }: { categories: ServiceCategory[
             aria-expanded={active === cat.key}
           >
             <div className="cat-thumb">
-              <Media src={cat.image} alt={cat.title} label={cat.title} className="cat-img" />
+              <Media
+                src={cat.image}
+                alt={cat.title}
+                label={cat.title}
+                className="cat-img"
+                sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
+              />
               <span className="cat-count">
                 {cat.items.length} {cat.items.length === 1 ? "tratamento" : "tratamentos"}
               </span>
@@ -81,7 +87,12 @@ export function ServiceCategories({ categories }: { categories: ServiceCategory[
               <article key={p.id} className="proc-card">
                 <Link className="proc-card-link" href={`/procedimentos/${p.slug}`} scroll={false}>
                   <div className="proc-thumb">
-                    <Media src={p.image} alt={p.name} className="proc-img" />
+                    <Media
+                      src={p.image}
+                      alt={p.name}
+                      className="proc-img"
+                      sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
+                    />
                   </div>
                   <div className="proc-body">
                     <h4>{p.name}</h4>
